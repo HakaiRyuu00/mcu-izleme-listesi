@@ -802,7 +802,10 @@
     height:104px;padding:14px 16px;cursor:pointer;border-radius:14px;
     display:flex;align-items:center;justify-content:center;overflow:visible;
   }
-  .yol-item:hover{border-color:var(--p3);z-index:2;}
+  .yol-item:hover{
+    border-color:#3FBF57;z-index:2;
+    box-shadow:0 0 0 1px rgba(63,191,87,.35), 0 0 18px rgba(63,191,87,.25);
+  }
   .yol-item img{max-width:100%;max-height:74px;width:auto;height:auto;object-fit:contain;display:block;}
   .yol-yazi{
     font-family:"Anton",sans-serif;font-size:clamp(13px,1.3vw,18px);color:#F0F4F8;
@@ -989,7 +992,7 @@
   .sb-hint{font-size:15px;color:#8FA3B8;margin:10px 0 0;max-width:56ch;}
 
   .about{
-    display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-bottom:26px;
+    display:grid;grid-template-columns:1fr 1fr;gap:34px 48px;margin-bottom:30px;padding-top:6px;
     text-transform:none;letter-spacing:0;font-family:"Barlow Semi Condensed",sans-serif;
     font-size:16px;color:var(--ink-soft);line-height:1.5;
   }
@@ -1002,12 +1005,15 @@
   .about a:hover{color:var(--ink);}
   .foot-bar{
     display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
-    padding-top:16px;border-top:1px solid var(--line);
+    padding:18px 0 26px;border-top:1px solid var(--line);
   }
-  @media (max-width:820px){.about{grid-template-columns:1fr;gap:22px;}}
+  @media (max-width:820px){
+    .about{grid-template-columns:1fr;gap:22px;}
+    footer{padding:24px 4px 0;margin-top:48px;}
+  }
 
   footer{
-    margin-top:36px;padding-top:16px;border-top:1px solid var(--line);
+    margin-top:64px;padding:28px 24px 0;border-top:1px solid var(--line);
     font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.08em;
     text-transform:uppercase;color:var(--ink-soft);
   }
@@ -2703,10 +2709,14 @@
 
   $("reset").addEventListener("click", function () {
     watched = {};
-    if (!sharedMode) save(watched);
+    bolum = {};
+    gunluk = {};
+    if (!sharedMode) { save(watched); saveBolum(); saveGunluk(); }
     paint();
+    keys.forEach(paintMeta);
     render();
     applyView();
+    if (view.tab === "yol") yolCiz();
   });
 
   /* ================= TMDB VERİSİ =================
@@ -3145,7 +3155,18 @@
     sil.type = "button"; sil.className = "clear"; sil.textContent = "Sıfırla";
     sil.addEventListener("click", function (e) {
       e.stopPropagation();
-      delete bolum[id]; saveBolum(); paintMeta(id); hideEpPop();
+      delete bolum[id];
+      saveBolum();
+      // bölümleri sıfırlayan kişi diziyi izlemiş sayılmamalı
+      if (watched[id]) {
+        delete watched[id];
+        delete gunluk[id];
+        if (!sharedMode) { save(watched); saveGunluk(); }
+        paint();
+      }
+      paintMeta(id);
+      hideEpPop();
+      render();
       if (view.tab === "yol") yolCiz();
     });
     epPop.appendChild(sil);
