@@ -796,7 +796,7 @@
   .yol-track i{display:block;height:100%;width:0;background:#3FBF57;transition:width .3s;}
   .yol-kalan{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);}
 
-  .yol{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 44px;}
+  .yol{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 44px;padding-bottom:56px;}
   .yol-item{
     position:relative;background:#0D131A;border:2px solid #2C3744;
     height:104px;padding:14px 16px;cursor:pointer;border-radius:14px;
@@ -1107,7 +1107,7 @@
     .masthead,.scoreboard{padding:20px;}
     .phase{break-inside:avoid;}
     ol.list li{padding:5px 12px;cursor:default;}
-    .panel{display:block !important;}
+    .panel{padding-bottom:8px;display:block !important;}
   }
 </style>
 </head>
@@ -3143,7 +3143,15 @@
           e.stopPropagation();
           bolum[id] = n;
           saveBolum();
-          if (n >= ep && !watched[id]) { toggle(id); }
+          if (n >= ep && !watched[id]) {
+            toggle(id);                       // son bölüm → izlendi
+          } else if (n < ep && watched[id]) {
+            // geri alındı: dizi artık bitmiş sayılmaz
+            delete watched[id];
+            delete gunluk[id];
+            if (!sharedMode) { save(watched); saveGunluk(); }
+            paint();
+          }
           paintMeta(id);
           hideEpPop();
           if (view.tab === "yol") yolCiz();   // harita kartındaki rozeti tazele
