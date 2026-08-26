@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://hakairyuu00.github.io/mcu-izleme-listesi/og.png">
 <meta property="og:url" content="https://hakairyuu00.github.io/mcu-izleme-listesi/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101720">
+<meta name="theme-color" content="#0D1218">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="og.png">
 <link rel="canonical" href="https://hakairyuu00.github.io/mcu-izleme-listesi/">
@@ -848,12 +848,14 @@
   .yol-baglanti{position:absolute;pointer-events:none;z-index:1;}
   .yol-baglanti::before{
     content:"";position:absolute;inset:0;
-    border:3px solid var(--yol-renk,#C3CBD3);border-radius:12px;
+    border:3px solid var(--yol-renk,#7F8E9E);border-radius:12px;
   }
   .yol-ok{
-    position:absolute;color:var(--yol-renk,#C3CBD3);font-size:17px;line-height:1;
+    position:absolute;color:var(--yol-renk,#7F8E9E);font-size:17px;line-height:1;
     pointer-events:none;z-index:2;
   }
+  body.dark .yol-baglanti::before{border-color:var(--yol-renk,#48586A);}
+  body.dark .yol-ok{color:var(--yol-renk,#48586A);}
   /* yatay: kartın kenarından sonrakine düz çizgi */
   .yol-kart.ok-sag .yol-baglanti{right:-46px;top:50%;width:46px;height:0;margin-top:-1.5px;}
   .yol-kart.ok-sag .yol-baglanti::before{border-width:3px 0 0 0;border-radius:0;}
@@ -2631,11 +2633,8 @@
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem(TKEY); } catch (e) {}
-  if (savedTheme === null) {
-    // ilk ziyaret: cihazın tercihine uy
-    savedTheme = (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
-      ? "1" : "0";
-  }
+  // Varsayılan gece modu; isteyen düğmeyle gündüze geçer ve tercihi kaydedilir.
+  if (savedTheme === null) savedTheme = "1";
   setTheme(savedTheme === "1");
   $("theme").addEventListener("click", function () {
     setTheme(!document.body.classList.contains("dark"));
