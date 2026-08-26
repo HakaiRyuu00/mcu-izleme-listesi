@@ -830,6 +830,14 @@
     background:#2E9E45;border-color:#3FBF57;color:#fff;
     box-shadow:0 0 12px rgba(63,191,87,.45);
   }
+  .yol-sezon{
+    position:absolute;top:-11px;left:12px;z-index:4;
+    padding:3px 10px;border:2px solid #46586B;background:#0D131A;color:#C6D2DE;
+    border-radius:20px;font-family:"IBM Plex Mono",monospace;font-size:10px;
+    letter-spacing:.1em;text-transform:uppercase;line-height:1.4;white-space:nowrap;
+  }
+  .yol-kart.izlendi .yol-sezon{border-color:#3FBF57;background:#123D24;color:#C9F2D5;}
+
   .yol-ep{
     position:absolute;bottom:-13px;right:10px;z-index:4;
     padding:4px 10px;border:2px solid #46586B;background:#0D131A;color:#93A3B4;
@@ -842,6 +850,7 @@
   @media (max-width:820px){
     .yol-check{width:26px;height:26px;top:-10px;right:-8px;font-size:13px;}
     .yol-ep{font-size:10px;padding:3px 8px;bottom:-11px;}
+    .yol-sezon{font-size:9px;padding:2px 8px;top:-9px;left:8px;}
   }
 
   /* bağlantı yolları */
@@ -3733,6 +3742,14 @@
         : '<span class="yol-yazi">' + r.dataset.title + "</span>";
       el.addEventListener("click", function () { openSheet(id); });
       kart.appendChild(el);
+
+      // sezon etiketi — aynı logoyu paylaşan sezonları ayırt etmek için
+      if (r.dataset.season) {
+        var sez = document.createElement("span");
+        sez.className = "yol-sezon";
+        sez.textContent = r.dataset.season + ". Sezon";
+        kart.appendChild(sez);
+      }
 
       // izledim kutucuğu — sağ üst
       var kutucuk = document.createElement("button");
