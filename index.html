@@ -241,11 +241,11 @@
   .soonbar .serit-item{color:#fff;}
   .serit-item:hover{border-bottom-color:currentColor;}
   .serit-date{
-    font-family:"IBM Plex Mono",monospace;font-size:13px;color:#9FC4E4;
-    padding-left:4px;border-left:1px solid rgba(255,255,255,.25);margin-left:2px;
+    font-family:"IBM Plex Mono",monospace;font-size:13px;color:#fff;
+    padding-left:16px;border-left:1px solid rgba(255,255,255,.3);margin-left:6px;
   }
   @media (max-width:820px){
-    .serit-date{border-left:none;padding-left:0;margin-left:0;}
+    .serit-date{border-left:none;padding-left:0;margin-left:0;color:#fff;}
   }
   #rollLimit{
     width:100%;padding:8px 10px;margin-bottom:10px;border:1px solid var(--line);
@@ -804,14 +804,38 @@
     font-family:"Anton",sans-serif;font-size:clamp(13px,1.3vw,18px);color:#F0F4F8;
     text-transform:uppercase;text-align:center;line-height:1.06;letter-spacing:.01em;
   }
-  .yol-item.izlendi{border-color:#2E9E45;}
-  .yol-item.izlendi::before{
-    content:"✔";position:absolute;top:-11px;left:-11px;width:24px;height:24px;border-radius:50%;
-    background:#2E9E45;color:#fff;display:flex;align-items:center;justify-content:center;
-    font-size:12px;z-index:3;
+  .yol-kart.izlendi .yol-item{border-color:#2E9E45;}
+    .yol-kart.izlendi .yol-item img,.yol-kart.izlendi .yol-yazi{opacity:.45;}
+  .yol-kart.soon .yol-item{border-style:dashed;}
+  .yol-kart.soon{opacity:.8;}
+
+  .yol-kart{position:relative;}
+  .yol-item{width:100%;}
+  .yol-check{
+    position:absolute;top:-12px;right:-12px;width:30px;height:30px;border-radius:50%;
+    border:2px solid #46586B;background:#0D131A;color:transparent;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;
+    padding:0;z-index:4;transition:background-color .12s,border-color .12s,color .12s;
   }
-  .yol-item.izlendi img,.yol-item.izlendi .yol-yazi{opacity:.45;}
-  .yol-item.soon{border-style:dashed;opacity:.8;}
+  .yol-check::before{content:"✔";}
+  .yol-check:hover{border-color:#3FBF57;color:rgba(255,255,255,.45);}
+  .yol-kart.izlendi .yol-check{
+    background:#2E9E45;border-color:#3FBF57;color:#fff;
+    box-shadow:0 0 12px rgba(63,191,87,.45);
+  }
+  .yol-ep{
+    position:absolute;bottom:-13px;right:10px;z-index:4;
+    padding:4px 10px;border:2px solid #46586B;background:#0D131A;color:#93A3B4;
+    cursor:pointer;border-radius:20px;
+    font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;white-space:nowrap;
+  }
+  .yol-ep:hover{border-color:#3FBF57;color:#8FE3A5;}
+  .yol-ep.dolu{border-color:#2E9E45;color:#8FE3A5;}
+  .yol-kart.izlendi .yol-ep{border-color:#3FBF57;background:#123D24;color:#C9F2D5;}
+  @media (max-width:820px){
+    .yol-check{width:26px;height:26px;top:-10px;right:-8px;font-size:13px;}
+    .yol-ep{font-size:10px;padding:3px 8px;bottom:-11px;}
+  }
 
   /* bağlantı yolları */
   .yol-baglanti{position:absolute;pointer-events:none;z-index:1;}
@@ -824,29 +848,29 @@
     pointer-events:none;z-index:2;
   }
   /* yatay: kartın kenarından sonrakine düz çizgi */
-  .yol-item.ok-sag .yol-baglanti{right:-46px;top:50%;width:46px;height:0;margin-top:-1.5px;}
-  .yol-item.ok-sag .yol-baglanti::before{border-width:3px 0 0 0;border-radius:0;}
-  .yol-item.ok-sag .yol-ok{right:-16px;top:50%;transform:translateY(-50%);}
-  .yol-item.ok-sol .yol-baglanti{left:-46px;top:50%;width:46px;height:0;margin-top:-1.5px;}
-  .yol-item.ok-sol .yol-baglanti::before{border-width:3px 0 0 0;border-radius:0;}
-  .yol-item.ok-sol .yol-ok{left:-16px;top:50%;transform:translateY(-50%);}
+  .yol-kart.ok-sag .yol-baglanti{right:-46px;top:50%;width:46px;height:0;margin-top:-1.5px;}
+  .yol-kart.ok-sag .yol-baglanti::before{border-width:3px 0 0 0;border-radius:0;}
+  .yol-kart.ok-sag .yol-ok{right:-16px;top:50%;transform:translateY(-50%);}
+  .yol-kart.ok-sol .yol-baglanti{left:-46px;top:50%;width:46px;height:0;margin-top:-1.5px;}
+  .yol-kart.ok-sol .yol-baglanti::before{border-width:3px 0 0 0;border-radius:0;}
+  .yol-kart.ok-sol .yol-ok{left:-16px;top:50%;transform:translateY(-50%);}
   /* satır sonu: dışarı çık, aşağı in, geri gel */
-  .yol-item.ok-alt-sag .yol-baglanti{
+  .yol-kart.ok-alt-sag .yol-baglanti{
     right:-24px;top:50%;width:24px;height:calc(100% + 46px);
   }
-  .yol-item.ok-alt-sag .yol-baglanti::before{border-left:none;}
-  .yol-item.ok-alt-sag .yol-ok{right:-8px;bottom:-30px;}
-  .yol-item.ok-alt-sol .yol-baglanti{
+  .yol-kart.ok-alt-sag .yol-baglanti::before{border-left:none;}
+  .yol-kart.ok-alt-sag .yol-ok{right:-8px;bottom:-30px;}
+  .yol-kart.ok-alt-sol .yol-baglanti{
     left:-24px;top:50%;width:24px;height:calc(100% + 46px);
   }
-  .yol-item.ok-alt-sol .yol-baglanti::before{border-right:none;}
-  .yol-item.ok-alt-sol .yol-ok{left:-8px;bottom:-30px;}
+  .yol-kart.ok-alt-sol .yol-baglanti::before{border-right:none;}
+  .yol-kart.ok-alt-sol .yol-ok{left:-8px;bottom:-30px;}
   /* tek sütun: hep aşağı */
-  .yol-item.ok-dik .yol-baglanti{left:50%;bottom:-46px;width:0;height:46px;margin-left:-1.5px;}
-  .yol-item.ok-dik .yol-baglanti::before{border-width:0 0 0 3px;border-radius:0;}
-  .yol-item.ok-dik .yol-ok{left:50%;bottom:-30px;transform:translateX(-50%);}
+  .yol-kart.ok-dik .yol-baglanti{left:50%;bottom:-46px;width:0;height:46px;margin-left:-1.5px;}
+  .yol-kart.ok-dik .yol-baglanti::before{border-width:0 0 0 3px;border-radius:0;}
+  .yol-kart.ok-dik .yol-ok{left:50%;bottom:-30px;transform:translateX(-50%);}
 
-  .yol-item.izlendi{--yol-renk:#2E9E45;}
+  .yol-kart.izlendi{--yol-renk:#2E9E45;}
 
   @media (max-width:1120px){.yol{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:820px){
@@ -2235,13 +2259,17 @@
   }
 
   function toggle(id) {
+    var bolumSayisi = (meta[id] || {}).ep || 0;
     if (watched[id]) {
       delete watched[id];
       delete gunluk[id];
+      if (bolumSayisi > 1) delete bolum[id];        // izlendi kalkınca bölümler sıfırlanır
     } else {
       watched[id] = 1;
       gunluk[id] = new Date().toISOString().slice(0, 10);
+      if (bolumSayisi > 1) bolum[id] = bolumSayisi; // izlendi denince tüm bölümler dolar
     }
+    saveBolum();
     if (!sharedMode) saveGunluk();
     if (!sharedMode) save(watched);
     paint();
@@ -3639,15 +3667,15 @@
       var satir = Math.floor(i / sutun);
       var sutunIc = i % sutun;
       var terse = satir % 2 === 1;
-      var m = meta[r.dataset.id] || {};
-      var el = document.createElement("button");
-      el.type = "button";
-      el.className = "yol-item";
-      if (watched[r.dataset.id]) el.classList.add("izlendi");
-      if (r.classList.contains("soon")) el.classList.add("soon");
-      // yılan akışı: tek satırlar sağdan sola dizilir
-      el.style.gridColumn = terse ? (sutun - sutunIc) : (sutunIc + 1);
-      el.style.gridRow = satir + 1;
+      var id = r.dataset.id;
+      var m = meta[id] || {};
+
+      var kart = document.createElement("div");
+      kart.className = "yol-kart";
+      if (watched[id]) kart.classList.add("izlendi");
+      if (r.classList.contains("soon")) kart.classList.add("soon");
+      kart.style.gridColumn = terse ? (sutun - sutunIc) : (sutunIc + 1);
+      kart.style.gridRow = satir + 1;
 
       var sonMu = i === ogeler.length - 1;
       var satirSonu = sutunIc === sutun - 1;
@@ -3656,22 +3684,59 @@
         if (sutun === 1) { okSinif = "ok-dik"; }
         else if (satirSonu) { okSinif = terse ? "ok-alt-sol" : "ok-alt-sag"; }
         else { okSinif = terse ? "ok-sol" : "ok-sag"; }
-        el.classList.add(okSinif);
+        kart.classList.add(okSinif);
       }
 
+      // logo alanı — tıklayınca detay
+      var el = document.createElement("button");
+      el.type = "button";
+      el.className = "yol-item";
       el.title = r.dataset.title;
-      el.setAttribute("aria-label", r.dataset.title);
-      var govde = (m.lg && m.lg !== "-")
+      el.setAttribute("aria-label", r.dataset.title + " detayı");
+      logoIste(id);
+      el.innerHTML = (m.lg && m.lg !== "-")
         ? '<img src="' + m.lg + '" alt="' + r.dataset.title + '" loading="lazy">'
         : '<span class="yol-yazi">' + r.dataset.title + "</span>";
-      logoIste(r.dataset.id);
-      el.innerHTML = govde +
-        '<span class="yol-baglanti"></span>' +
-        '<span class="yol-ok">' +
-          (okSinif === "ok-sag" ? "▶" : okSinif === "ok-sol" ? "◀" :
-           okSinif ? "▼" : "") + "</span>";
-      el.addEventListener("click", function () { openSheet(r.dataset.id); });
-      kutu.appendChild(el);
+      el.addEventListener("click", function () { openSheet(id); });
+      kart.appendChild(el);
+
+      // izledim kutucuğu — sağ üst
+      var kutucuk = document.createElement("button");
+      kutucuk.type = "button";
+      kutucuk.className = "yol-check";
+      kutucuk.setAttribute("aria-pressed", watched[id] ? "true" : "false");
+      kutucuk.setAttribute("aria-label", r.dataset.title + " izledim");
+      kutucuk.title = watched[id] ? "İzledin" : "İzledim olarak işaretle";
+      kutucuk.addEventListener("click", function (e) {
+        e.stopPropagation();
+        toggle(id);
+      });
+      kart.appendChild(kutucuk);
+
+      // dizilerde bölüm göstergesi — sağ alt
+      if (m.ep && m.ep > 1) {
+        var bo = bolum[id] || 0;
+        var epb = document.createElement("button");
+        epb.type = "button";
+        epb.className = "yol-ep" + (bo ? " dolu" : "");
+        epb.textContent = (bo || "–") + " / " + m.ep + " bölüm";
+        epb.setAttribute("aria-label", "Kaçıncı bölümdesin");
+        epb.addEventListener("click", function (e) {
+          e.stopPropagation();
+          showEpPop(epb, id);
+        });
+        kart.appendChild(epb);
+      }
+
+      var bag = document.createElement("span");
+      bag.className = "yol-baglanti";
+      var ok = document.createElement("span");
+      ok.className = "yol-ok";
+      ok.textContent = okSinif === "ok-sag" ? "▶" : okSinif === "ok-sol" ? "◀" : (okSinif ? "▼" : "");
+      kart.appendChild(bag);
+      kart.appendChild(ok);
+
+      kutu.appendChild(kart);
     });
 
     var cikmis = ogeler.filter(function (r) { return !r.classList.contains("soon"); });
