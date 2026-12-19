@@ -1142,7 +1142,7 @@
     </div>
 
     <div class="mast-cd" id="countdownCard">
-      <h3 id="cdTitle"><span>Avengers: Doomsday</span></h3>
+      <h3 id="cdTitle"><span>Avengers: Secret Wars</span></h3>
       <div class="countdown">
         <div><b id="cdM">–</b><span>ay</span></div>
         <div><b id="cdD">–</b><span>gün</span></div>
@@ -1151,13 +1151,13 @@
         <div><b id="cdS">–</b><span>sn</span></div>
       </div>
       <div class="cd-bar"><i id="cdBar"></i></div>
-      <div class="cd-target" id="cdDate">18 Aralık 2026 · vizyon</div>
+      <div class="cd-target" id="cdDate">17 Aralık 2027 · vizyon</div>
     </div>
    </div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Listeler">
-    <button type="button" class="tab" role="tab" data-tab="yol" aria-selected="true">Doomsday Serüveni</button>
+    <button type="button" class="tab" role="tab" data-tab="yol" aria-selected="true">Secret Wars Serüveni</button>
     <button type="button" class="tab" role="tab" data-tab="mcu" aria-selected="false">Çıkış Sırası</button>
     <button type="button" class="tab" role="tab" data-tab="chrono" aria-selected="false">Kronolojik</button>
     <button type="button" class="tab" role="tab" data-tab="nonmcu" aria-selected="false">MCU Dışı</button>
@@ -1174,7 +1174,7 @@
       <button type="button" class="chip" data-f="all" aria-pressed="true">Tümü</button>
       <button type="button" class="chip" data-f="film" aria-pressed="false">Filmler</button>
       <button type="button" class="chip" data-f="tv" aria-pressed="false">Dizi &amp; özel</button>
-      <button type="button" class="chip" data-f="key" aria-pressed="false">Doomsday İçin Neler İzlenmeli</button>
+      <button type="button" class="chip" data-f="key" aria-pressed="false">Secret Wars İçin Neler İzlenmeli</button>
       <button type="button" class="chip" data-f="unseen" aria-pressed="false">İzlemediklerim</button>
     </div>
   </div>
@@ -1942,8 +1942,8 @@
   <div class="panel" id="panel-yol" role="tabpanel">
     <div class="yol-ust">
       <div>
-        <h2>Doomsday Serüveni</h2>
-        <p>Iron Man'in mağarasından Doomsday'in kapısına kadar uzanan ana yol. Alternatif evrende geçen animasyonlar bu haritada yok — hepsi ana zaman çizgisi.</p>
+        <h2>Secret Wars Serüveni</h2>
+        <p>Iron Man'in mağarasından Secret Wars'ın kapısına kadar uzanan ana yol. Doomsday artık bu yolun içinde; sıradaki durak 17 Aralık 2027. Alternatif evrende geçen animasyonlar bu haritada yok — hepsi ana zaman çizgisi.</p>
       </div>
       <div class="yol-ilerleme">
         <div class="yol-sayi"><b id="yolDone">0</b><span id="yolTotal">/ 0</span></div>
@@ -2367,7 +2367,7 @@
       sortPanel.classList.remove("hidden");
       if (view.filter === "key") {
         $("sortIcon").innerHTML = MASK;
-        $("sortName").textContent = "Doomsday İçin Neler İzlenmeli";
+        $("sortName").textContent = "Secret Wars İçin Neler İzlenmeli";
         $("sortYears").textContent = view.sort === "score"
           ? "Önemli ve üstü · puana göre" : "Ana hikâyeyi kaçırmadan takip et";
       } else {
@@ -3464,7 +3464,7 @@
   }
 
   /* ---- maraton planlayıcı ---- */
-  var marVarsayilan = "2026-12-18";   // Avengers: Doomsday
+  var marVarsayilan = "2027-12-17";   // Avengers: Secret Wars
   function maratonHesapla(kaynak) {
     var kalanlar = mcu.filter(function (r) {
       return !watched[r.dataset.id] && !r.classList.contains("soon");
@@ -3675,7 +3675,7 @@
       var id = r.dataset.id;
       if (YOL_DISI[id]) return false;
       var t = tariheCevir(r.dataset.date);
-      if (t && t.d > new Date(2027, 0, 1)) return false;   // Doomsday sonrası yol dışı
+      if (t && t.d > new Date(2028, 0, 1)) return false;   // Secret Wars sonrası yol dışı
       return true;
     });
   }
@@ -4166,10 +4166,11 @@
       $("countdownCard").style.display = "none";
       return;
     }
-    if (hedefSlug === "doomsday") {
+    var LOGO_DOSYA = { doomsday: "doomsday.png", secretwars: "secretwars.png" };
+    if (LOGO_DOSYA[hedefSlug]) {
       $("cdTitle").innerHTML =
-        '<img src="doomsday.png" alt="Avengers: Doomsday" ' +
-        'onerror="this.parentNode.textContent=\'Avengers: Doomsday\'">';
+        '<img src="' + LOGO_DOSYA[hedefSlug] + '" alt="' + hedefAd + '" ' +
+        'onerror="this.parentNode.textContent=' + JSON.stringify(hedefAd).replace(/"/g, "&quot;") + '">';
     } else {
       $("cdTitle").textContent = hedefAd;
     }
