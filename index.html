@@ -4755,8 +4755,11 @@
     ct.scale(dpr,dpr);
 
     var buyu = tur === "buyu";
-    var sEski = sprite(buyu ? RENK.dd : RENK.dd, 128, 1);
-    var sYeni = sprite(buyu ? RENK.dd : RENK.sw, 128, 1);
+    // geçişte toz, bırakılan renkten gidilen renge döner (iki yönde de)
+    var eskiRenk = buyu ? RENK.dd : RENK[hedef === "sw" ? "dd" : "sw"];
+    var yeniRenk = buyu ? RENK.dd : RENK[hedef];
+    var sEski = sprite(eskiRenk, 128, 1);
+    var sYeni = sprite(yeniRenk, 128, 1);
     var sKara = sprite(KARA, 128, 1);
 
     var SURE = buyu ? 3400 : 2600;
@@ -4907,15 +4910,20 @@
   });
 
   /* ------- listede Doomsday işaretlenirse tema da dönsün ------- */
-  document.addEventListener("click", function(){
-    setTimeout(function(){
-      var simdi = doomIzlendi();
-      if (simdi === sonDurum) return;
-      sonDurum = simdi;
-      if (simdi && saga !== "sw"){ sagaYaz("sw"); toz("gecis","sw"); }
-      else if (!simdi && saga !== "dd"){ sagaYaz("dd"); toz("gecis","dd"); }
-    }, 40);
-  });
+  function durumuTazele(){
+    var simdi = doomIzlendi();
+    if (simdi === sonDurum) return;
+    sonDurum = simdi;
+    if (simdi && saga !== "sw"){ sagaYaz("sw"); toz("gecis","sw"); }
+    else if (!simdi && saga !== "dd"){ sagaYaz("dd"); toz("gecis","dd"); }
+  }
+  // yakalama aşaması: kart/satır düğmeleri stopPropagation yapsa da burası çalışır
+  document.addEventListener("click", function(){ setTimeout(durumuTazele, 60); }, true);
+  document.addEventListener("keyup", function(e){
+    if (e.key === " " || e.key === "Enter") setTimeout(durumuTazele, 60);
+  }, true);
+  // başka sekmede değişirse
+  window.addEventListener("storage", function(e){ if (e.key === WKEY) durumuTazele(); });
 })();
 </script>
 </body>
