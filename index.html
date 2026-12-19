@@ -4737,11 +4737,9 @@
     var tuval = document.createElement("canvas");
     var ct = tuval.getContext && tuval.getContext("2d");
     if (sade || tozCalisiyor || !ct){
-      if (tur === "gecis"){
-        govde.classList.add("saga-gecis");
-        govde.classList.toggle("saga-sw", hedef === "sw");
-        setTimeout(function(){ govde.classList.remove("saga-gecis"); }, 1800);
-      }
+      govde.classList.add("saga-gecis");
+      govde.classList.toggle("saga-sw", hedef === "sw");
+      setTimeout(function(){ govde.classList.remove("saga-gecis"); }, 1800);
       if (bitti) bitti();
       return;
     }
@@ -4755,8 +4753,9 @@
     ct.scale(dpr,dpr);
 
     var buyu = tur === "buyu";
-    // geçişte toz, bırakılan renkten gidilen renge döner (iki yönde de)
-    var eskiRenk = buyu ? RENK.dd : RENK[hedef === "sw" ? "dd" : "sw"];
+    // toz, o an ekranda olan renkten gidilen renge döner; ikisi aynıysa tek renk kalır
+    var suAn = govde.classList.contains("saga-sw") ? "sw" : "dd";
+    var eskiRenk = buyu ? RENK.dd : RENK[suAn];
     var yeniRenk = buyu ? RENK.dd : RENK[hedef];
     var sEski = sprite(eskiRenk, 128, 1);
     var sYeni = sprite(yeniRenk, 128, 1);
@@ -4796,7 +4795,7 @@
         if (tuval.parentNode) tuval.parentNode.removeChild(tuval);
         tozCalisiyor=false; if (bitti) bitti(); return;
       }
-      if (tur==="gecis" && !cevrildi && o>=0.42){
+      if (!cevrildi && o>=0.42){
         cevrildi=true;
         govde.classList.add("saga-gecis");
         govde.classList.toggle("saga-sw", hedef==="sw");
@@ -4881,7 +4880,7 @@
       }, 200);
     } else sor();
   }
-  if (!saga) sorSirasiGelince();
+  sorSirasiGelince();   // soru her ziyarette sorulur
 
   function sagaYaz(v){ saga=v; try{ localStorage.setItem(SKEY,v); }catch(e){} }
 
@@ -4905,7 +4904,6 @@
   if (hayir) hayir.addEventListener("click", function(){
     ekraniKapat();
     sagaYaz("dd");
-    govde.classList.remove("saga-sw");
     setTimeout(function(){ toz("buyu","dd"); }, 260);
   });
 
