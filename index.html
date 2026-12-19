@@ -22,6 +22,60 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Barlow+Semi+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
+    /* ---- Doomsday paleti (varsayilan) ---- */
+    --a1:#3FBF57; --a2:#2E9E45; --aRgb:63,191,87;
+    --aBg:#123D24; --aTx:#D6F0DC; --aLb:#7CE096;
+    --aG1:#0D2A18; --aG2:#14503A;
+    --aBr:#5CE08A; --aTx2:#C9F2D5; --aTx3:#8FE3A5;
+  }
+  /* ---- Secret Wars paleti ---- */
+  body.saga-sw{
+    --a1:#F2711C; --a2:#C45310; --aRgb:242,113,28;
+    --aBg:#3B1708; --aTx:#FFE2C9; --aLb:#FFA552;
+    --aG1:#2A0C04; --aG2:#7A2A0A;
+    --aBr:#FF9440; --aTx2:#FFD9BC; --aTx3:#FFB36B;
+  }
+  /* renkler yavasca gecsin; konum/olcu animasyonlarina dokunma */
+  body.saga-gecis *,
+  body.saga-gecis *::before,
+  body.saga-gecis *::after{
+    transition:color 1.5s ease, background-color 1.5s ease, border-color 1.5s ease,
+               box-shadow 1.5s ease, fill 1.5s ease, text-shadow 1.5s ease !important;
+  }
+  #tozTuval{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:9998; opacity:0;
+  }
+
+  /* ---- Doomsday sorusu ---- */
+  .saga-sor{
+    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
+    margin:0 0 14px; padding:15px 18px;
+    background:linear-gradient(135deg,var(--aG1) 0%,var(--aG2) 100%);
+    border:1px solid var(--a1); color:#fff;
+  }
+  .saga-sor[hidden]{display:none !important;}
+  .saga-sor b{font-family:Anton,sans-serif;font-weight:400;font-size:19px;letter-spacing:.01em;}
+  .saga-sor .saga-alt{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--aTx3);width:100%;margin:-6px 0 0;
+  }
+  .saga-sor .sp{flex:1 1 auto;}
+  .saga-btn{
+    font:inherit;font-weight:700;font-size:15px;cursor:pointer;
+    padding:9px 18px;border:1px solid var(--a1);
+    background:transparent;color:#fff;transition:background .2s,color .2s;
+  }
+  .saga-btn:hover{background:rgba(255,255,255,.14);}
+  .saga-btn.evet{background:var(--a1);border-color:var(--a1);color:#08120B;}
+  .saga-btn.evet:hover{filter:brightness(1.12);background:var(--a1);}
+  @media (max-width:620px){
+    .saga-sor{padding:13px 14px;gap:10px;}
+    .saga-sor b{font-size:17px;}
+    .saga-btn{flex:1 1 auto;text-align:center;padding:10px 12px;}
+  }
+
+  :root{
     --ink:#101720;--ink-soft:#5A6675;--paper:#E6EAEE;--card:#FFFFFF;--line:#D3DAE1;
     --p1:#12457F;--p2:#1E7A6E;--p3:#C8102E;--p4:#5B3E8E;--p5:#B57A12;--p6:#101720;--p7:#8A2F5B;
     --accent:#C8102E;--gold:#E0A32E;
@@ -79,11 +133,11 @@
     position:relative;z-index:1;
   }
   .mast-cd{
-    border:1px solid rgba(63,191,87,.45);background:rgba(8,13,18,.55);padding:18px;
+    border:1px solid rgba(var(--aRgb),.45);background:rgba(8,13,18,.55);padding:18px;
   }
   .mast-cd h3{
     font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.2em;
-    text-transform:uppercase;color:#3FBF57;margin:0 0 14px;font-weight:600;
+    text-transform:uppercase;color:var(--a1);margin:0 0 14px;font-weight:600;
     display:flex;justify-content:center;align-items:center;min-height:22px;
   }
   .mast-cd h3 img{width:100%;max-width:260px;height:auto;display:block;}
@@ -173,7 +227,7 @@
   }
   .countdown b{
     display:block;font-family:"IBM Plex Mono",monospace;font-weight:600;
-    font-size:22px;color:#3FBF57;line-height:1;text-shadow:0 0 12px rgba(63,191,87,.5);
+    font-size:22px;color:var(--a1);line-height:1;text-shadow:0 0 12px rgba(var(--aRgb),.5);
   }
   .countdown span{
     display:block;margin-top:5px;font-family:"IBM Plex Mono",monospace;font-size:8px;
@@ -186,7 +240,7 @@
     letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);text-align:center;
   }
   .cd-bar{height:4px;background:var(--line);margin-top:8px;}
-  .cd-bar i{display:block;height:100%;background:#2E9E45;width:0;}
+  .cd-bar i{display:block;height:100%;background:var(--a2);width:0;}
 
   /* ---- çark ---- */
   .wheel{
@@ -204,7 +258,7 @@
   }
   .wheel::before{top:0;background:linear-gradient(var(--paper),transparent);}
   .wheel::after{bottom:0;background:linear-gradient(transparent,var(--paper));}
-  .wheel.done{border-color:#2E9E45;}
+  .wheel.done{border-color:var(--a2);}
   .countdown small{
     display:block;font-family:"Barlow Semi Condensed",sans-serif;font-size:15px;
     font-weight:400;color:var(--ink-soft);margin-top:6px;letter-spacing:0;
@@ -212,7 +266,7 @@
 
   .fresh{
     display:flex;flex-wrap:wrap;align-items:center;gap:12px;
-    background:#123D24;border:1px solid #2E9E45;color:#D6F0DC;
+    background:var(--aBg);border:1px solid var(--a2);color:var(--aTx);
     padding:12px 16px;margin:0 0 14px;font-size:16px;
   }
 
@@ -230,7 +284,7 @@
     font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;
     text-transform:uppercase;font-weight:600;flex:none;
   }
-  .fresh .serit-label{color:#7CE096;}
+  .fresh .serit-label{color:var(--aLb);}
   .soonbar .serit-label{color:#8CC0F0;}
   .serit-item{
     background:none;border:none;padding:0;cursor:pointer;display:inline-flex;align-items:center;
@@ -784,16 +838,16 @@
   /* ---------- Doomsday Serüveni ---------- */
   .yol-ust{
     display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:center;
-    background:linear-gradient(135deg,#0D2A18 0%,#14503A 100%);color:#fff;
+    background:linear-gradient(135deg,var(--aG1) 0%,var(--aG2) 100%);color:#fff;
     padding:26px;margin:0 0 20px;
   }
   .yol-ust h2{font-family:"Anton",sans-serif;font-size:clamp(24px,3.4vw,34px);margin:0 0 8px;text-transform:uppercase;}
   .yol-ust p{margin:0;color:rgba(255,255,255,.8);font-size:16px;max-width:62ch;line-height:1.5;}
   .yol-sayi{display:flex;align-items:baseline;gap:8px;}
-  .yol-sayi b{font-family:"Anton",sans-serif;font-size:44px;line-height:1;color:#5CE08A;}
+  .yol-sayi b{font-family:"Anton",sans-serif;font-size:44px;line-height:1;color:var(--aBr);}
   .yol-sayi span{font-family:"IBM Plex Mono",monospace;font-size:14px;color:rgba(255,255,255,.65);}
   .yol-track{height:8px;background:rgba(255,255,255,.2);margin:12px 0 8px;}
-  .yol-track i{display:block;height:100%;width:0;background:#3FBF57;transition:width .3s;}
+  .yol-track i{display:block;height:100%;width:0;background:var(--a1);transition:width .3s;}
   .yol-kalan{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);}
 
   .yol{display:grid;grid-template-columns:repeat(3,1fr);gap:46px 44px;padding-bottom:56px;}
@@ -803,15 +857,15 @@
     display:flex;align-items:center;justify-content:center;overflow:visible;
   }
   .yol-item:hover{
-    border-color:#3FBF57;z-index:2;
-    box-shadow:0 0 0 1px rgba(63,191,87,.35), 0 0 18px rgba(63,191,87,.25);
+    border-color:var(--a1);z-index:2;
+    box-shadow:0 0 0 1px rgba(var(--aRgb),.35), 0 0 18px rgba(var(--aRgb),.25);
   }
   .yol-item img{max-width:100%;max-height:74px;width:auto;height:auto;object-fit:contain;display:block;}
   .yol-yazi{
     font-family:"Anton",sans-serif;font-size:clamp(13px,1.3vw,18px);color:#F0F4F8;
     text-transform:uppercase;text-align:center;line-height:1.06;letter-spacing:.01em;
   }
-  .yol-kart.izlendi .yol-item{border-color:#2E9E45;}
+  .yol-kart.izlendi .yol-item{border-color:var(--a2);}
     .yol-kart.izlendi .yol-item img,.yol-kart.izlendi .yol-yazi{opacity:.45;}
   .yol-kart.soon .yol-item{border-style:dashed;}
   .yol-kart.soon{opacity:.8;}
@@ -825,10 +879,10 @@
     padding:0;z-index:4;transition:background-color .12s,border-color .12s,color .12s;
   }
   .yol-check::before{content:"✔";}
-  .yol-check:hover{border-color:#3FBF57;color:rgba(255,255,255,.45);}
+  .yol-check:hover{border-color:var(--a1);color:rgba(255,255,255,.45);}
   .yol-kart.izlendi .yol-check{
-    background:#2E9E45;border-color:#3FBF57;color:#fff;
-    box-shadow:0 0 12px rgba(63,191,87,.45);
+    background:var(--a2);border-color:var(--a1);color:#fff;
+    box-shadow:0 0 12px rgba(var(--aRgb),.45);
   }
   .yol-sezon{
     position:absolute;top:-11px;left:12px;z-index:4;
@@ -836,7 +890,7 @@
     border-radius:20px;font-family:"IBM Plex Mono",monospace;font-size:10px;
     letter-spacing:.1em;text-transform:uppercase;line-height:1.4;white-space:nowrap;
   }
-  .yol-kart.izlendi .yol-sezon{border-color:#3FBF57;background:#123D24;color:#C9F2D5;}
+  .yol-kart.izlendi .yol-sezon{border-color:var(--a1);background:var(--aBg);color:var(--aTx2);}
 
   .yol-ep{
     position:absolute;bottom:-13px;right:10px;z-index:4;
@@ -844,9 +898,9 @@
     cursor:pointer;border-radius:20px;
     font-family:"IBM Plex Mono",monospace;font-size:11px;line-height:1;white-space:nowrap;
   }
-  .yol-ep:hover{border-color:#3FBF57;color:#8FE3A5;}
-  .yol-ep.dolu{border-color:#2E9E45;color:#8FE3A5;}
-  .yol-kart.izlendi .yol-ep{border-color:#3FBF57;background:#123D24;color:#C9F2D5;}
+  .yol-ep:hover{border-color:var(--a1);color:var(--aTx3);}
+  .yol-ep.dolu{border-color:var(--a2);color:var(--aTx3);}
+  .yol-kart.izlendi .yol-ep{border-color:var(--a1);background:var(--aBg);color:var(--aTx2);}
   @media (max-width:820px){
     .yol-check{width:26px;height:26px;top:-10px;right:-8px;font-size:13px;}
     .yol-ep{font-size:10px;padding:3px 8px;bottom:-11px;}
@@ -888,7 +942,7 @@
   .yol-kart.ok-dik .yol-baglanti::before{border-width:0 0 0 3px;border-radius:0;}
   .yol-kart.ok-dik .yol-ok{left:50%;bottom:-30px;transform:translateX(-50%);}
 
-  .yol-kart.izlendi{--yol-renk:#2E9E45;}
+  .yol-kart.izlendi{--yol-renk:var(--a2);}
 
   @media (max-width:1120px){.yol{grid-template-columns:repeat(2,1fr);}}
   @media (max-width:820px){
@@ -1167,6 +1221,14 @@
     <button type="button" class="tab" role="tab" data-tab="tier" aria-selected="false">Tier List</button>
     <button type="button" class="tab" role="tab" data-tab="vs" aria-selected="false">Kıyasla</button>
   </nav>
+
+  <div class="saga-sor" id="sagaSor" hidden>
+    <b>Avengers: Doomsday'i izledin mi?</b>
+    <div class="sp"></div>
+    <button type="button" class="saga-btn evet" id="sagaEvet">İzledim</button>
+    <button type="button" class="saga-btn" id="sagaHayir">Henüz izlemedim</button>
+    <p class="saga-alt">İzlediysen site Secret Wars renklerine geçer</p>
+  </div>
 
   <div class="searchbar" id="controls">
     <input type="search" id="search" placeholder="Yapım ara…" aria-label="Yapım ara">
@@ -4619,6 +4681,187 @@
   render();
   applyView();
   showTab("yol");
+})();
+</script>
+
+<script>
+/* ================= SAGA TEMASI + TOZ GEÇİŞİ ================= */
+(function () {
+  var SKEY  = "mcu-saga-v1";          // "dd" | "sw"
+  var WKEY  = "mcu-izleme-sirasi-v4"; // izlenenler
+  var DOOM  = "doomsday";
+  var govde = document.body;
+
+  function oku(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
+  function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function doomIzlendi() { var w = oku(WKEY); return !!(w && w[DOOM]); }
+
+  var saga = localStorage.getItem(SKEY);           // null = hiç sorulmadı
+  if (!saga && doomIzlendi()) saga = "sw";         // listede zaten işaretliyse sorma
+  if (saga === "sw") govde.classList.add("saga-sw");
+
+  /* ---------- toz bulutu ---------- */
+  var RENK = {
+    dd: { r: 63,  g: 191, b: 87  },
+    sw: { r: 242, g: 113, b: 28  }
+  };
+
+  function sprite(c, boy) {
+    var k = document.createElement("canvas");
+    k.width = k.height = boy;
+    var x = k.getContext("2d");
+    var gr = x.createRadialGradient(boy / 2, boy / 2, 0, boy / 2, boy / 2, boy / 2);
+    gr.addColorStop(0,   "rgba(" + c.r + "," + c.g + "," + c.b + ",.95)");
+    gr.addColorStop(.35, "rgba(" + c.r + "," + c.g + "," + c.b + ",.40)");
+    gr.addColorStop(1,   "rgba(" + c.r + "," + c.g + "," + c.b + ",0)");
+    x.fillStyle = gr;
+    x.fillRect(0, 0, boy, boy);
+    return k;
+  }
+
+  var tozCalisiyor = false;
+  function tozGecisi(hedef, bitti) {
+    var sade = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (sade || tozCalisiyor) {
+      govde.classList.toggle("saga-sw", hedef === "sw");
+      if (bitti) bitti();
+      return;
+    }
+    tozCalisiyor = true;
+
+    var tuval = document.createElement("canvas");
+    tuval.id = "tozTuval";
+    var ct = tuval.getContext && tuval.getContext("2d");
+    if (!ct) {                                   // tuval yoksa sade geçiş
+      tozCalisiyor = false;
+      govde.classList.add("saga-gecis");
+      govde.classList.toggle("saga-sw", hedef === "sw");
+      setTimeout(function () { govde.classList.remove("saga-gecis"); }, 1800);
+      if (bitti) bitti();
+      return;
+    }
+    document.body.appendChild(tuval);
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var G = window.innerWidth, Y = window.innerHeight;
+    tuval.width = Math.round(G * dpr);
+    tuval.height = Math.round(Y * dpr);
+    ct.scale(dpr, dpr);
+
+    var eski = hedef === "sw" ? RENK.dd : RENK.sw;
+    var yeni = RENK[hedef];
+    var sEski = sprite(eski, 128), sYeni = sprite(yeni, 128);
+
+    var adet = Math.min(420, Math.round(G * Y / 3400));
+    var zerre = [];
+    for (var i = 0; i < adet; i++) {
+      zerre.push({
+        x: Math.random() * G,
+        y: Y * 0.15 + Math.random() * Y * 0.95,
+        vx: (Math.random() - 0.5) * 26,
+        vy: -(14 + Math.random() * 46),
+        b0: 26 + Math.random() * 78,
+        bk: 1.5 + Math.random() * 2.2,
+        gec: Math.random() * 0.35,           // kendi zamanlaması
+        don: Math.random()
+      });
+    }
+
+    var SURE = 2600, basla = null, cevrildi = false;
+
+    function kare(t) {
+      if (basla === null) basla = t;
+      var o = (t - basla) / SURE;                 // 0..1
+      if (o > 1) {
+        document.body.removeChild(tuval);
+        tozCalisiyor = false;
+        if (bitti) bitti();
+        return;
+      }
+      // bulut en yoğunken temayı çevir
+      if (!cevrildi && o >= 0.42) {
+        cevrildi = true;
+        govde.classList.add("saga-gecis");
+        govde.classList.toggle("saga-sw", hedef === "sw");
+        setTimeout(function () { govde.classList.remove("saga-gecis"); }, 1800);
+      }
+
+      // tuvalin genel görünürlüğü: yumuşak gir, yumuşak çık
+      tuval.style.opacity = o < 0.28 ? (o / 0.28) : (o > 0.62 ? (1 - (o - 0.62) / 0.38) : 1);
+
+      ct.clearRect(0, 0, G, Y);
+      ct.globalCompositeOperation = "lighter";
+
+      for (var i = 0; i < zerre.length; i++) {
+        var z = zerre[i];
+        var zo = Math.max(0, Math.min(1, (o - z.gec) / (1 - z.gec)));
+        if (zo <= 0) continue;
+        var sn = zo * SURE / 1000;
+        var x = z.x + z.vx * sn + Math.sin((z.don + sn) * 1.7) * 18;
+        var y = z.y + z.vy * sn;
+        var b = z.b0 * (1 + z.bk * zo);
+        var a = zo < 0.3 ? zo / 0.3 : (1 - (zo - 0.3) / 0.7);
+        if (a <= 0) continue;
+        ct.globalAlpha = a * 0.5;
+        // önce eski renk solar, sonra yeni renk basar
+        var karisim = Math.max(0, Math.min(1, (zo - 0.25) / 0.45));
+        if (karisim < 1) { ct.globalAlpha = a * 0.5 * (1 - karisim); ct.drawImage(sEski, x - b / 2, y - b / 2, b, b); }
+        if (karisim > 0) { ct.globalAlpha = a * 0.5 * karisim;       ct.drawImage(sYeni, x - b / 2, y - b / 2, b, b); }
+      }
+      ct.globalAlpha = 1;
+      ct.globalCompositeOperation = "source-over";
+      requestAnimationFrame(kare);
+    }
+    requestAnimationFrame(kare);
+  }
+
+  /* ---------- soru şeridi ---------- */
+  var serit = document.getElementById("sagaSor");
+  if (serit && !saga) serit.hidden = false;
+
+  function kapat() { if (serit) serit.hidden = true; }
+
+  function sagaKur(yeni, animasyon) {
+    if (saga === yeni) return;
+    saga = yeni;
+    localStorage.setItem(SKEY, yeni);
+    if (animasyon) tozGecisi(yeni);
+    else govde.classList.toggle("saga-sw", yeni === "sw");
+  }
+
+  var evet = document.getElementById("sagaEvet");
+  var hayir = document.getElementById("sagaHayir");
+
+  if (evet) evet.addEventListener("click", function () {
+    kapat();
+    // Doomsday'i listelerde de işaretle
+    var w = oku(WKEY) || {};
+    if (!w[DOOM]) {
+      var dugme = document.querySelector('li[data-id="' + DOOM + '"] .watch-toggle');
+      if (dugme) dugme.click();                  // listeyi, sayaçları, haritayı da günceller
+      else { w[DOOM] = 1; yaz(WKEY, w); }
+    }
+    sonDurum = true;
+    sagaKur("sw", true);
+  });
+
+  if (hayir) hayir.addEventListener("click", function () {
+    kapat();
+    localStorage.setItem(SKEY, "dd");
+    saga = "dd";
+  });
+
+  /* ---------- listede Doomsday işaretlenirse tema da dönsün ---------- */
+  var sonDurum = doomIzlendi();
+  document.addEventListener("click", function () {
+    setTimeout(function () {
+      var simdi = doomIzlendi();
+      if (simdi === sonDurum) return;
+      sonDurum = simdi;
+      kapat();
+      sagaKur(simdi ? "sw" : "dd", true);
+    }, 40);
+  });
 })();
 </script>
 </body>
