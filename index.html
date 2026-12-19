@@ -845,10 +845,18 @@
 
   /* ---------- Doomsday Serüveni ---------- */
   .yol-ust{
+    position:relative;isolation:isolate;
     display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:center;
-    background:linear-gradient(135deg,var(--aG1) 0%,var(--aG2) 100%);color:#fff;
+    background:linear-gradient(135deg,#0D2A18 0%,#14503A 100%);color:#fff;
     padding:26px;margin:0 0 20px;
   }
+  /* degrade CSS'te geçiş yapmaz; ikinci paleti üste serip opaklığını yumuşatıyoruz */
+  .yol-ust::before{
+    content:"";position:absolute;inset:0;z-index:-1;opacity:0;
+    background:linear-gradient(135deg,#2A0C04 0%,#7A2A0A 100%);
+  }
+  body.saga-sw .yol-ust::before{opacity:1;}
+  body.saga-gecis .yol-ust::before{transition:opacity 1.5s ease !important;}
   .yol-ust h2{font-family:"Anton",sans-serif;font-size:clamp(24px,3.4vw,34px);margin:0 0 8px;text-transform:uppercase;}
   .yol-ust p{margin:0;color:rgba(255,255,255,.8);font-size:16px;max-width:62ch;line-height:1.5;}
   .yol-sayi{display:flex;align-items:baseline;gap:8px;}
