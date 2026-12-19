@@ -883,18 +883,6 @@
                0 0 48px rgba(var(--film,var(--aRgb)),.18);
   }
   .yol-kart:hover{z-index:3;}
-  .yol-emoji{
-    position:absolute;inset:0;pointer-events:none;z-index:5;overflow:visible;
-  }
-  .yol-emoji i{
-    position:absolute;left:0;top:0;font-style:normal;font-size:21px;line-height:1;
-    will-change:transform,opacity;opacity:0;
-    transition:opacity .28s ease;
-    filter:drop-shadow(0 0 7px rgba(var(--film,var(--aRgb)),.95));
-  }
-  .yol-emoji.ac i{opacity:1;}
-  @media (max-width:820px){ .yol-emoji{display:none;} }
-  @media (prefers-reduced-motion:reduce){ .yol-emoji{display:none;} }
   .yol-item img{max-width:100%;max-height:74px;width:auto;height:auto;object-fit:contain;display:block;}
   .yol-yazi{
     font-family:"Anton",sans-serif;font-size:clamp(13px,1.3vw,18px);color:#F0F4F8;
@@ -3818,6 +3806,7 @@
       var kart = document.createElement("div");
       kart.className = "yol-kart";
       kart.dataset.id = id;
+      if (FILM_RENK[id]) kart.style.setProperty("--film", FILM_RENK[id]);
       if (watched[id]) kart.classList.add("izlendi");
       if (r.classList.contains("soon")) kart.classList.add("soon");
       kart.style.gridColumn = terse ? (sutun - sutunIc) : (sutunIc + 1);
@@ -4240,93 +4229,8 @@
   });
 
 
-  /* ---------- kart üzerine gelince dönen emojiler ---------- */
-  var FILM = {"im1":{"e":["🧤","🔩","🔥","⚙️"],"c":"232,178,58"},"hulk08":{"e":["💚","🧬","🏃","⚗️"],"c":"76,175,80"},"im2":{"e":["🏎️","⚡","🔋","🥃"],"c":"214,69,69"},"thor1":{"e":["🔨","⚡","🌈","👑"],"c":"79,143,214"},"cap1":{"e":["🛡️","💉","🪖","🇺🇸"],"c":"47,111,181"},"avengers1":{"e":["🛡️","🔨","🏙️","🌀"],"c":"60,111,209"},"im3":{"e":["🔥","🏠","🎄","🤖"],"c":"226,85,44"},"thor2":{"e":["🌑","🌌","🧪","🗡️"],"c":"107,79,168"},"cap2":{"e":["🦅","🪖","❄️","🔫"],"c":"74,107,130"},"gotg1":{"e":["🎧","🌌","🦝","🌱"],"c":"177,79,216"},"aou":{"e":["🤖","🧠","🕊️","⚙️"],"c":"192,57,43"},"antman1":{"e":["🐜","🔬","🧪","🚂"],"c":"209,72,60"},"civilwar":{"e":["🤝","💔","✈️","🛡️"],"c":"140,47,57"},"ds1":{"e":["🪄","🌀","👁️","📿"],"c":"184,133,58"},"gotg2":{"e":["🪐","🎆","👨‍👦","🎧"],"c":"224,95,168"},"homecoming":{"e":["🕷️","🎒","🦅","🏫"],"c":"216,58,58"},"ragnarok":{"e":["⚡","🌋","🎸","☠️"],"c":"224,79,160"},"bp1":{"e":["🐾","💎","🌍","🖤"],"c":"122,79,216"},"infinitywar":{"e":["🫰","💎","🧤","🌌"],"c":"142,68,173"},"antman2":{"e":["🐜","🐝","🔬","🚐"],"c":"229,155,46"},"capmarvel":{"e":["✨","🐱","🚀","💫"],"c":"217,74,107"},"endgame":{"e":["⏳","🧤","🫡","🛡️"],"c":"74,127,193"},"ffh":{"e":["🕶️","🌍","🔥","🚁"],"c":"224,96,58"},"wandavision":{"e":["📺","❤️","🪄","🏡"],"c":"200,55,58"},"tfatws":{"e":["🪽","🛡️","🤝","🏍️"],"c":"63,127,176"},"loki1":{"e":["🐊","🕰️","💚","🎭"],"c":"63,168,92"},"blackwidow":{"e":["🕷️","🔴","👯","🎯"],"c":"158,43,43"},"shangchi":{"e":["🐉","💍","🥋","🎋"],"c":"201,112,58"},"eternals":{"e":["🌟","🗿","🌀","🏛️"],"c":"216,178,79"},"hawkeye":{"e":["🏹","🎄","🐶","🎯"],"c":"142,91,209"},"nwh":{"e":["🕸️","🪄","🕷️","🌐"],"c":"107,91,216"},"moonknight":{"e":["🌙","🏺","🥋","⚖️"],"c":"220,227,234"},"mom":{"e":["🪄","🪞","👁️","📕"],"c":"142,63,176"},"msmarvel":{"e":["✋","💜","🏙️","🪡"],"c":"155,89,182"},"lat":{"e":["⚡","🐐","❤️","🔨"],"c":"224,95,168"},"shehulk":{"e":["💚","⚖️","👠","📱"],"c":"95,191,106"},"wbn":{"e":["🐺","🌕","🩸","🕯️"],"c":"168,168,168"},"wakandaforever":{"e":["🐾","🌊","💜","🔱"],"c":"91,63,168"},"gotgholiday":{"e":["🎄","🎁","🦝","🎶"],"c":"209,74,74"},"quantumania":{"e":["🐜","⚛️","🌀","🔷"],"c":"79,184,201"},"gotg3":{"e":["🦝","🚀","💔","🎧"],"c":"216,95,168"},"secretinvasion":{"e":["👽","🕵️","🌐","🗝️"],"c":"79,122,92"},"loki2":{"e":["🕰️","🌳","💚","🔱"],"c":"79,191,122"},"marvels":{"e":["✨","🐱","🎤","💫"],"c":"217,74,107"},"echo":{"e":["🦶","🏹","🌽","🥁"],"c":"184,67,62"},"dpw":{"e":["🗡️","🩸","🍑","🚕"],"c":"200,35,43"},"agatha":{"e":["🧙‍♀️","💜","🕯️","🌿"],"c":"122,63,168"},"bnw":{"e":["🛡️","🦅","🔴","🏛️"],"c":"200,58,46"},"borna1":{"e":["😈","⚖️","🏙️","🥊"],"c":"184,35,43"},"thunderbolts":{"e":["⚡","🖤","🎯","🔫"],"c":"224,90,43"},"ironheart":{"e":["🤖","💜","🔧","🪄"],"c":"142,79,216"},"eyesofwakanda":{"e":["👁️","🐾","🗺️","🏹"],"c":"110,79,184"},"ff4":{"e":["4️⃣","🔥","🚀","🪨"],"c":"63,127,216"},"wonderman":{"e":["🎬","🎭","✨","🏆"],"c":"216,178,79"},"borna2":{"e":["😈","🩸","🏙️","⚖️"],"c":"168,31,39"},"punisherspecial":{"e":["💀","🔫","🩶","🏍️"],"c":"154,167,180"},"brandnewday":{"e":["🕷️","🌅","🗽","🕸️"],"c":"224,74,46"},"visionquest":{"e":["🤖","🤍","🧠","💠"],"c":"207,216,224"},"doomsday":{"e":["🎭","⚔️","💀","💚"],"c":"63,191,87"},"borna3":{"e":["😈","⚖️","🔥","🥊"],"c":"168,31,39"},"secretwars":{"e":["🌌","💥","🛡️","⚔️"],"c":"242,113,28"}};
-
-  (function () {
-    var kutu = $("yolGrid");
-    if (!kutu) return;
-    var aktif = null, sarma = null, zerreler = [], bas = 0, kare = null;
-
-    function cevre(g, y, t) {              // t: 0..1, saat yönünde
-      var cv = 2 * (g + y), d = (t % 1) * cv;
-      if (d < g) return [d, 0];
-      d -= g; if (d < y) return [g, d];
-      d -= y; if (d < g) return [g - d, y];
-      d -= g; return [0, y - d];
-    }
-
-    function dur() {
-      if (kare) { cancelAnimationFrame(kare); kare = null; }
-      if (sarma) {
-        var s = sarma;
-        s.classList.remove("ac");
-        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 300);
-      }
-      sarma = null; zerreler = []; aktif = null;
-    }
-
-    function basla(kart) {
-      var id = kart.dataset.id, bilgi = FILM[id];
-      if (!bilgi) return;
-      dur();
-      aktif = kart;
-      kart.style.setProperty("--film", bilgi.c);
-
-      var hedef = kart.querySelector(".yol-item");
-      if (!hedef) return;
-      sarma = document.createElement("div");
-      sarma.className = "yol-emoji";
-      kart.appendChild(sarma);
-
-      var liste = bilgi.e;
-      for (var i = 0; i < liste.length; i++) {
-        var e = document.createElement("i");
-        e.textContent = liste[i];
-        sarma.appendChild(e);
-        zerreler.push({ el: e, ofs: i / liste.length });
-      }
-      requestAnimationFrame(function () { if (sarma) sarma.classList.add("ac"); });
-
-      bas = 0;
-      function don(t) {
-        if (!sarma || aktif !== kart) return;
-        if (!bas) bas = t;
-        var sn = (t - bas) / 1000;
-        var g = hedef.offsetWidth, y = hedef.offsetHeight;
-        for (var i = 0; i < zerreler.length; i++) {
-          var z = zerreler[i];
-          var tt = (sn / 6.5 + z.ofs) % 1;            // tam tur 6,5 sn
-          var p = cevre(g, y, tt);
-          var sal = Math.sin(sn * 2.4 + i * 1.7) * 3;  // hafif salınım
-          var olc = 0.88 + Math.sin(sn * 2 + i) * 0.12;
-          z.el.style.transform = "translate(" + (p[0] - 11) + "px," + (p[1] - 11 + sal) +
-            "px) scale(" + olc.toFixed(3) + ")";
-        }
-        kare = requestAnimationFrame(don);
-      }
-      kare = requestAnimationFrame(don);
-    }
-
-    kutu.addEventListener("mouseover", function (e) {
-      var kart = e.target.closest && e.target.closest(".yol-kart");
-      if (!kart || kart === aktif) return;
-      basla(kart);
-    });
-    kutu.addEventListener("mouseout", function (e) {
-      var kart = e.target.closest && e.target.closest(".yol-kart");
-      if (!kart || kart !== aktif) return;
-      if (e.relatedTarget && kart.contains(e.relatedTarget)) return;
-      // harita yeniden çizilip kart imlecin altından kayarsa sahte mouseout gelir
-      setTimeout(function () {
-        if (aktif !== kart) return;
-        if (kart.isConnected && kart.matches(":hover")) return;
-        dur();
-      }, 70);
-    });
-    // harita yeniden çizilirse artık kalmasın
-    kutu.addEventListener("yenilendi", dur);
-  })();
+  /* ---------- yapıma özel ışıltı rengi ---------- */
+  var FILM_RENK = {"im1":"232,178,58","hulk08":"76,175,80","im2":"214,69,69","thor1":"79,143,214","cap1":"47,111,181","avengers1":"60,111,209","im3":"226,85,44","thor2":"107,79,168","cap2":"74,107,130","gotg1":"177,79,216","aou":"192,57,43","antman1":"209,72,60","civilwar":"140,47,57","ds1":"184,133,58","gotg2":"224,95,168","homecoming":"216,58,58","ragnarok":"224,79,160","bp1":"122,79,216","infinitywar":"142,68,173","antman2":"229,155,46","capmarvel":"217,74,107","endgame":"74,127,193","ffh":"224,96,58","wandavision":"200,55,58","tfatws":"63,127,176","loki1":"63,168,92","blackwidow":"158,43,43","shangchi":"201,112,58","eternals":"216,178,79","hawkeye":"142,91,209","nwh":"107,91,216","moonknight":"220,227,234","mom":"142,63,176","msmarvel":"155,89,182","lat":"224,95,168","shehulk":"95,191,106","wbn":"168,168,168","wakandaforever":"91,63,168","gotgholiday":"209,74,74","quantumania":"79,184,201","gotg3":"216,95,168","secretinvasion":"79,122,92","loki2":"79,191,122","marvels":"217,74,107","echo":"184,67,62","dpw":"200,35,43","agatha":"122,63,168","bnw":"200,58,46","borna1":"184,35,43","thunderbolts":"224,90,43","ironheart":"142,79,216","eyesofwakanda":"110,79,184","ff4":"63,127,216","wonderman":"216,178,79","borna2":"168,31,39","punisherspecial":"154,167,180","brandnewday":"224,74,46","visionquest":"207,216,224","doomsday":"63,191,87","borna3":"168,31,39","secretwars":"242,113,28"};
 
   /* ================= TARİH MANTIĞI + GERİ SAYIM ================= */
   soonGuncelle();
