@@ -47,33 +47,41 @@
     pointer-events:none; z-index:9998; opacity:0;
   }
 
-  /* ---- Doomsday sorusu ---- */
-  .saga-sor{
-    display:flex; flex-wrap:wrap; align-items:center; gap:14px;
-    margin:0 0 14px; padding:15px 18px;
-    background:linear-gradient(135deg,var(--aG1) 0%,var(--aG2) 100%);
-    border:1px solid var(--a1); color:#fff;
+  /* ---- giriş ekranı: Doomsday sorusu ---- */
+  .saga-ekran{
+    position:fixed; inset:0; z-index:60; display:flex;
+    align-items:center; justify-content:center; padding:24px;
+    background:radial-gradient(120% 90% at 50% 40%, #0B1A12 0%, #050807 60%, #000 100%);
   }
-  .saga-sor[hidden]{display:none !important;}
-  .saga-sor b{font-family:Anton,sans-serif;font-weight:400;font-size:19px;letter-spacing:.01em;}
-  .saga-sor .saga-alt{
-    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.1em;
-    text-transform:uppercase;color:var(--aTx3);width:100%;margin:-6px 0 0;
+  .saga-ekran[hidden]{display:none;}
+  .saga-kutu{
+    position:relative; z-index:2; width:min(560px,100%); text-align:center;
+    animation:sagaGir .7s ease both;
   }
-  .saga-sor .sp{flex:1 1 auto;}
+  @keyframes sagaGir{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  .saga-kutu img{width:min(330px,76%);height:auto;display:block;margin:0 auto 26px;}
+  .saga-kutu .saga-ustyazi{
+    font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;
+    text-transform:uppercase;color:#4E8C63;margin:0 0 14px;
+  }
+  .saga-kutu h2{
+    font-family:Anton,sans-serif;font-weight:400;font-size:clamp(26px,6vw,38px);
+    line-height:1.15;color:#fff;margin:0 0 12px;letter-spacing:.01em;
+  }
+  .saga-kutu p{font-size:16px;line-height:1.5;color:#9DB3A6;margin:0 0 30px;}
+  .saga-dugmeler{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;}
   .saga-btn{
-    font:inherit;font-weight:700;font-size:15px;cursor:pointer;
-    padding:9px 18px;border:1px solid var(--a1);
-    background:transparent;color:#fff;transition:background .2s,color .2s;
+    font:inherit;font-weight:700;font-size:16px;cursor:pointer;
+    padding:14px 30px;border:1px solid #3FBF57;background:transparent;color:#DFF5E6;
+    transition:background .2s,color .2s,transform .12s;
   }
-  .saga-btn:hover{background:rgba(255,255,255,.14);}
-  .saga-btn.evet{background:var(--a1);border-color:var(--a1);color:#08120B;}
-  .saga-btn.evet:hover{filter:brightness(1.12);background:var(--a1);}
-  @media (max-width:620px){
-    .saga-sor{padding:13px 14px;gap:10px;}
-    .saga-sor b{font-size:17px;}
-    .saga-btn{flex:1 1 auto;text-align:center;padding:10px 12px;}
-  }
+  .saga-btn:hover{background:rgba(63,191,87,.16);}
+  .saga-btn:active{transform:translateY(1px);}
+  .saga-btn.evet{background:#3FBF57;border-color:#3FBF57;color:#06140B;}
+  .saga-btn.evet:hover{background:#4FD468;}
+  .saga-ekran.kapanis{animation:sagaCik .8s ease forwards;}
+  @keyframes sagaCik{to{opacity:0;visibility:hidden;}}
+  @media (max-width:520px){ .saga-btn{flex:1 1 100%;} }
 
   :root{
     --ink:#101720;--ink-soft:#5A6675;--paper:#E6EAEE;--card:#FFFFFF;--line:#D3DAE1;
@@ -1222,12 +1230,18 @@
     <button type="button" class="tab" role="tab" data-tab="vs" aria-selected="false">Kıyasla</button>
   </nav>
 
-  <div class="saga-sor" id="sagaSor" hidden>
-    <b>Avengers: Doomsday'i izledin mi?</b>
-    <div class="sp"></div>
-    <button type="button" class="saga-btn evet" id="sagaEvet">İzledim</button>
-    <button type="button" class="saga-btn" id="sagaHayir">Henüz izlemedim</button>
-    <p class="saga-alt">İzlediysen site Secret Wars renklerine geçer</p>
+  <div class="saga-ekran" id="sagaSor" hidden>
+    <div class="saga-kutu">
+      <img src="doomsday.png" alt="Avengers: Doomsday"
+           onerror="this.style.display='none'">
+      <p class="saga-ustyazi">Devam etmeden önce</p>
+      <h2>Avengers: Doomsday'i izledin mi?</h2>
+      <p>Cevabına göre site ya Doomsday'de kalır ya da Secret Wars'a geçer.</p>
+      <div class="saga-dugmeler">
+        <button type="button" class="saga-btn evet" id="sagaEvet">İzledim</button>
+        <button type="button" class="saga-btn" id="sagaHayir">Henüz izlemedim</button>
+      </div>
+    </div>
   </div>
 
   <div class="searchbar" id="controls">
@@ -4685,181 +4699,221 @@
 </script>
 
 <script>
-/* ================= SAGA TEMASI + TOZ GEÇİŞİ ================= */
+/* ================= SAGA TEMASI + TOZ ================= */
 (function () {
-  var SKEY  = "mcu-saga-v1";          // "dd" | "sw"
-  var WKEY  = "mcu-izleme-sirasi-v4"; // izlenenler
-  var DOOM  = "doomsday";
+  var SKEY = "mcu-saga-v2";            // "dd" | "sw"
+  var WKEY = "mcu-izleme-sirasi-v4";
+  var DOOM = "doomsday";
   var govde = document.body;
 
-  function oku(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
-  function yaz(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
-  function doomIzlendi() { var w = oku(WKEY); return !!(w && w[DOOM]); }
+  function oku(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+  function yaz(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  function doomIzlendi(){ var w=oku(WKEY); return !!(w&&w[DOOM]); }
 
-  var saga = localStorage.getItem(SKEY);           // null = hiç sorulmadı
-  if (!saga && doomIzlendi()) saga = "sw";         // listede zaten işaretliyse sorma
+  var saga = null;
+  try { saga = localStorage.getItem(SKEY); } catch(e){}
   if (saga === "sw") govde.classList.add("saga-sw");
 
-  /* ---------- toz bulutu ---------- */
-  var RENK = {
-    dd: { r: 63,  g: 191, b: 87  },
-    sw: { r: 242, g: 113, b: 28  }
-  };
+  /* ---------------- toz motoru ---------------- */
+  var RENK = { dd:{r:63,g:191,b:87}, sw:{r:242,g:113,b:28} };
+  var KARA = {r:6,g:12,b:8};
 
-  function sprite(c, boy) {
-    var k = document.createElement("canvas");
-    k.width = k.height = boy;
-    var x = k.getContext("2d");
-    var gr = x.createRadialGradient(boy / 2, boy / 2, 0, boy / 2, boy / 2, boy / 2);
-    gr.addColorStop(0,   "rgba(" + c.r + "," + c.g + "," + c.b + ",.95)");
-    gr.addColorStop(.35, "rgba(" + c.r + "," + c.g + "," + c.b + ",.40)");
-    gr.addColorStop(1,   "rgba(" + c.r + "," + c.g + "," + c.b + ",0)");
-    x.fillStyle = gr;
-    x.fillRect(0, 0, boy, boy);
+  function sprite(c, boy, guc){
+    var k=document.createElement("canvas"); k.width=k.height=boy;
+    var x=k.getContext("2d");
+    var gr=x.createRadialGradient(boy/2,boy/2,0,boy/2,boy/2,boy/2);
+    gr.addColorStop(0,  "rgba("+c.r+","+c.g+","+c.b+","+(0.95*guc)+")");
+    gr.addColorStop(.35,"rgba("+c.r+","+c.g+","+c.b+","+(0.40*guc)+")");
+    gr.addColorStop(1,  "rgba("+c.r+","+c.g+","+c.b+",0)");
+    x.fillStyle=gr; x.fillRect(0,0,boy,boy);
     return k;
   }
 
   var tozCalisiyor = false;
-  function tozGecisi(hedef, bitti) {
+
+  // tur: "gecis" (yesil -> turuncu)  |  "buyu" (yesil-siyah kara büyü)
+  function toz(tur, hedef, bitti){
     var sade = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (sade || tozCalisiyor) {
-      govde.classList.toggle("saga-sw", hedef === "sw");
+    var tuval = document.createElement("canvas");
+    var ct = tuval.getContext && tuval.getContext("2d");
+    if (sade || tozCalisiyor || !ct){
+      if (tur === "gecis"){
+        govde.classList.add("saga-gecis");
+        govde.classList.toggle("saga-sw", hedef === "sw");
+        setTimeout(function(){ govde.classList.remove("saga-gecis"); }, 1800);
+      }
       if (bitti) bitti();
       return;
     }
     tozCalisiyor = true;
-
-    var tuval = document.createElement("canvas");
     tuval.id = "tozTuval";
-    var ct = tuval.getContext && tuval.getContext("2d");
-    if (!ct) {                                   // tuval yoksa sade geçiş
-      tozCalisiyor = false;
-      govde.classList.add("saga-gecis");
-      govde.classList.toggle("saga-sw", hedef === "sw");
-      setTimeout(function () { govde.classList.remove("saga-gecis"); }, 1800);
-      if (bitti) bitti();
-      return;
-    }
     document.body.appendChild(tuval);
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = Math.min(window.devicePixelRatio||1, 2);
     var G = window.innerWidth, Y = window.innerHeight;
-    tuval.width = Math.round(G * dpr);
-    tuval.height = Math.round(Y * dpr);
-    ct.scale(dpr, dpr);
+    tuval.width = Math.round(G*dpr); tuval.height = Math.round(Y*dpr);
+    ct.scale(dpr,dpr);
 
-    var eski = hedef === "sw" ? RENK.dd : RENK.sw;
-    var yeni = RENK[hedef];
-    var sEski = sprite(eski, 128), sYeni = sprite(yeni, 128);
+    var buyu = tur === "buyu";
+    var sEski = sprite(buyu ? RENK.dd : RENK.dd, 128, 1);
+    var sYeni = sprite(buyu ? RENK.dd : RENK.sw, 128, 1);
+    var sKara = sprite(KARA, 128, 1);
 
-    var adet = Math.min(420, Math.round(G * Y / 3400));
+    var SURE = buyu ? 3400 : 2600;
+    var adet = Math.min(buyu ? 460 : 420, Math.round(G*Y/(buyu ? 3100 : 3400)));
+    var mx = G/2, my = Y*0.52;
+
     var zerre = [];
-    for (var i = 0; i < adet; i++) {
+    for (var i=0;i<adet;i++){
+      var aci = Math.random()*Math.PI*2;
+      var yari = Math.pow(Math.random(),.6) * Math.max(G,Y)*0.55;
       zerre.push({
-        x: Math.random() * G,
-        y: Y * 0.15 + Math.random() * Y * 0.95,
-        vx: (Math.random() - 0.5) * 26,
-        vy: -(14 + Math.random() * 46),
-        b0: 26 + Math.random() * 78,
-        bk: 1.5 + Math.random() * 2.2,
-        gec: Math.random() * 0.35,           // kendi zamanlaması
-        don: Math.random()
+        // kara büyü: merkezden burgaç; geçiş: aşağıdan yükselen toz
+        ac: aci, yr: buyu ? yari*0.25 : 0,
+        hiz: buyu ? (0.9+Math.random()*1.6)*(Math.random()<.5?-1:1) : 0,
+        buyume: buyu ? yari*(0.75+Math.random()*0.8) : 0,
+        x: Math.random()*G,
+        y: Y*0.15 + Math.random()*Y*0.95,
+        vx: (Math.random()-.5)*26,
+        vy: -(14+Math.random()*46),
+        b0: buyu ? (34+Math.random()*96) : (26+Math.random()*78),
+        bk: buyu ? (1.1+Math.random()*1.9) : (1.5+Math.random()*2.2),
+        gec: Math.random()*(buyu?.45:.35),
+        don: Math.random(),
+        kara: buyu ? (Math.random() < .45) : false
       });
     }
 
-    var SURE = 2600, basla = null, cevrildi = false;
+    var basla=null, cevrildi=false;
 
-    function kare(t) {
-      if (basla === null) basla = t;
-      var o = (t - basla) / SURE;                 // 0..1
-      if (o > 1) {
-        document.body.removeChild(tuval);
-        tozCalisiyor = false;
-        if (bitti) bitti();
-        return;
+    function kare(t){
+      if (basla===null) basla=t;
+      var o=(t-basla)/SURE;
+      if (o>1){
+        if (tuval.parentNode) tuval.parentNode.removeChild(tuval);
+        tozCalisiyor=false; if (bitti) bitti(); return;
       }
-      // bulut en yoğunken temayı çevir
-      if (!cevrildi && o >= 0.42) {
-        cevrildi = true;
+      if (tur==="gecis" && !cevrildi && o>=0.42){
+        cevrildi=true;
         govde.classList.add("saga-gecis");
-        govde.classList.toggle("saga-sw", hedef === "sw");
-        setTimeout(function () { govde.classList.remove("saga-gecis"); }, 1800);
+        govde.classList.toggle("saga-sw", hedef==="sw");
+        setTimeout(function(){ govde.classList.remove("saga-gecis"); }, 1800);
       }
+      tuval.style.opacity = o<0.22 ? (o/0.22) : (o>0.6 ? (1-(o-0.6)/0.4) : 1);
 
-      // tuvalin genel görünürlüğü: yumuşak gir, yumuşak çık
-      tuval.style.opacity = o < 0.28 ? (o / 0.28) : (o > 0.62 ? (1 - (o - 0.62) / 0.38) : 1);
+      ct.clearRect(0,0,G,Y);
+      var i, z, zo, sn, x, y, b, a, karisim;
 
-      ct.clearRect(0, 0, G, Y);
-      ct.globalCompositeOperation = "lighter";
-
-      for (var i = 0; i < zerre.length; i++) {
-        var z = zerre[i];
-        var zo = Math.max(0, Math.min(1, (o - z.gec) / (1 - z.gec)));
-        if (zo <= 0) continue;
-        var sn = zo * SURE / 1000;
-        var x = z.x + z.vx * sn + Math.sin((z.don + sn) * 1.7) * 18;
-        var y = z.y + z.vy * sn;
-        var b = z.b0 * (1 + z.bk * zo);
-        var a = zo < 0.3 ? zo / 0.3 : (1 - (zo - 0.3) / 0.7);
-        if (a <= 0) continue;
-        ct.globalAlpha = a * 0.5;
-        // önce eski renk solar, sonra yeni renk basar
-        var karisim = Math.max(0, Math.min(1, (zo - 0.25) / 0.45));
-        if (karisim < 1) { ct.globalAlpha = a * 0.5 * (1 - karisim); ct.drawImage(sEski, x - b / 2, y - b / 2, b, b); }
-        if (karisim > 0) { ct.globalAlpha = a * 0.5 * karisim;       ct.drawImage(sYeni, x - b / 2, y - b / 2, b, b); }
+      if (buyu){
+        // 1) kara duman (altta)
+        ct.globalCompositeOperation="source-over";
+        for (i=0;i<zerre.length;i++){
+          z=zerre[i]; if(!z.kara) continue;
+          zo=Math.max(0,Math.min(1,(o-z.gec)/(1-z.gec))); if(zo<=0) continue;
+          var ac=z.ac + z.hiz*zo*1.9;
+          var yr=z.yr + z.buyume*zo;
+          x=mx+Math.cos(ac)*yr; y=my+Math.sin(ac)*yr*0.72 - zo*60;
+          b=z.b0*(1+z.bk*zo);
+          a=zo<0.25 ? zo/0.25 : (1-(zo-0.25)/0.75);
+          if(a<=0) continue;
+          ct.globalAlpha=a*0.62;
+          ct.drawImage(sKara, x-b/2, y-b/2, b, b);
+        }
+        // 2) yeşil kıvılcım (üstte)
+        ct.globalCompositeOperation="lighter";
+        for (i=0;i<zerre.length;i++){
+          z=zerre[i]; if(z.kara) continue;
+          zo=Math.max(0,Math.min(1,(o-z.gec)/(1-z.gec))); if(zo<=0) continue;
+          var ac2=z.ac + z.hiz*zo*2.2;
+          var yr2=z.yr + z.buyume*zo;
+          x=mx+Math.cos(ac2)*yr2; y=my+Math.sin(ac2)*yr2*0.72 - zo*80;
+          b=z.b0*(1+z.bk*zo)*0.8;
+          a=zo<0.2 ? zo/0.2 : (1-(zo-0.2)/0.8);
+          if(a<=0) continue;
+          ct.globalAlpha=a*0.46;
+          ct.drawImage(sEski, x-b/2, y-b/2, b, b);
+        }
+      } else {
+        ct.globalCompositeOperation="lighter";
+        for (i=0;i<zerre.length;i++){
+          z=zerre[i];
+          zo=Math.max(0,Math.min(1,(o-z.gec)/(1-z.gec))); if(zo<=0) continue;
+          sn=zo*SURE/1000;
+          x=z.x+z.vx*sn+Math.sin((z.don+sn)*1.7)*18;
+          y=z.y+z.vy*sn;
+          b=z.b0*(1+z.bk*zo);
+          a=zo<0.3 ? zo/0.3 : (1-(zo-0.3)/0.7);
+          if(a<=0) continue;
+          karisim=Math.max(0,Math.min(1,(zo-0.25)/0.45));
+          if(karisim<1){ ct.globalAlpha=a*0.5*(1-karisim); ct.drawImage(sEski,x-b/2,y-b/2,b,b); }
+          if(karisim>0){ ct.globalAlpha=a*0.5*karisim;     ct.drawImage(sYeni,x-b/2,y-b/2,b,b); }
+        }
       }
-      ct.globalAlpha = 1;
-      ct.globalCompositeOperation = "source-over";
+      ct.globalAlpha=1; ct.globalCompositeOperation="source-over";
       requestAnimationFrame(kare);
     }
     requestAnimationFrame(kare);
   }
 
-  /* ---------- soru şeridi ---------- */
-  var serit = document.getElementById("sagaSor");
-  if (serit && !saga) serit.hidden = false;
+  /* ---------------- giriş ekranı ---------------- */
+  var ekran = document.getElementById("sagaSor");
 
-  function kapat() { if (serit) serit.hidden = true; }
-
-  function sagaKur(yeni, animasyon) {
-    if (saga === yeni) return;
-    saga = yeni;
-    localStorage.setItem(SKEY, yeni);
-    if (animasyon) tozGecisi(yeni);
-    else govde.classList.toggle("saga-sw", yeni === "sw");
+  function ekraniKapat(){
+    if (!ekran || ekran.hidden) return;
+    ekran.classList.add("kapanis");
+    setTimeout(function(){ ekran.hidden = true; ekran.classList.remove("kapanis"); }, 800);
   }
+
+  function sor(){
+    if (!ekran) return;
+    ekran.hidden = false;
+  }
+
+  // karşılama ekranı açıksa önce onun kapanmasını bekle
+  function sorSirasiGelince(){
+    var hos = document.getElementById("hello");
+    if (hos && !hos.hidden){
+      var gozcu = setInterval(function(){
+        if (hos.hidden){ clearInterval(gozcu); sor(); }
+      }, 200);
+    } else sor();
+  }
+  if (!saga) sorSirasiGelince();
+
+  function sagaYaz(v){ saga=v; try{ localStorage.setItem(SKEY,v); }catch(e){} }
+
+  var sonDurum = doomIzlendi();
 
   var evet = document.getElementById("sagaEvet");
   var hayir = document.getElementById("sagaHayir");
 
-  if (evet) evet.addEventListener("click", function () {
-    kapat();
-    // Doomsday'i listelerde de işaretle
+  if (evet) evet.addEventListener("click", function(){
+    ekraniKapat();
     var w = oku(WKEY) || {};
-    if (!w[DOOM]) {
-      var dugme = document.querySelector('li[data-id="' + DOOM + '"] .watch-toggle');
-      if (dugme) dugme.click();                  // listeyi, sayaçları, haritayı da günceller
-      else { w[DOOM] = 1; yaz(WKEY, w); }
+    if (!w[DOOM]){
+      var dugme = document.querySelector('li[data-id="'+DOOM+'"] .watch-toggle');
+      if (dugme) dugme.click(); else { w[DOOM]=1; yaz(WKEY,w); }
     }
     sonDurum = true;
-    sagaKur("sw", true);
+    sagaYaz("sw");
+    setTimeout(function(){ toz("gecis","sw"); }, 260);
   });
 
-  if (hayir) hayir.addEventListener("click", function () {
-    kapat();
-    localStorage.setItem(SKEY, "dd");
-    saga = "dd";
+  if (hayir) hayir.addEventListener("click", function(){
+    ekraniKapat();
+    sagaYaz("dd");
+    govde.classList.remove("saga-sw");
+    setTimeout(function(){ toz("buyu","dd"); }, 260);
   });
 
-  /* ---------- listede Doomsday işaretlenirse tema da dönsün ---------- */
-  var sonDurum = doomIzlendi();
-  document.addEventListener("click", function () {
-    setTimeout(function () {
+  /* ------- listede Doomsday işaretlenirse tema da dönsün ------- */
+  document.addEventListener("click", function(){
+    setTimeout(function(){
       var simdi = doomIzlendi();
       if (simdi === sonDurum) return;
       sonDurum = simdi;
-      kapat();
-      sagaKur(simdi ? "sw" : "dd", true);
+      if (simdi && saga !== "sw"){ sagaYaz("sw"); toz("gecis","sw"); }
+      else if (!simdi && saga !== "dd"){ sagaYaz("dd"); toz("gecis","dd"); }
     }, 40);
   });
 })();
